@@ -1,9 +1,14 @@
 """Settings, read from environment variables (see .env.example)."""
 import os
+from pathlib import Path
 
-NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
-NEO4J_USER = os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME", "neo4j")  # Aura names it NEO4J_USERNAME
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "password123")
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+NEO4J_URI = os.getenv("NEO4J_URI") or "bolt://localhost:7687"
+NEO4J_USER = os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME", "neo4j")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -17,4 +22,4 @@ VECTOR_TOP_K = int(os.getenv("VECTOR_TOP_K", "5"))              # how many entry
 VECTOR_MIN_SCORE = float(os.getenv("VECTOR_MIN_SCORE", "0.65"))  # 0..1; below this a match is too weak to use
 
 # Browser origins allowed to call the API
-CORS_ORIGINS = os.getenv("CORS_ORIGINS", "https://graphcyrag.vercel.app,https://rag-cyber-defense-ox4x.vercel.app,http://localhost:3000").split(",")
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "https://graphcyrag.vercel.app,https://rag-cyber-defense-ox4x.vercel.app,https://rag-cyber-defense-xbvl.vercel.app,http://localhost:3000").split(",")
