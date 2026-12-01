@@ -15,7 +15,7 @@ const TYPES = {
   capec_to_attack: "ATT&CK techniques for a CAPEC",
   cve_count: "Number of CVEs linked to a CWE",
 };
-const pct = (x) => `${Math.round(x * 100)}%`;
+const pct = (x) => `${Math.round(x * 97)}%`;
 const truthText = (row) => (row.type === "severity" ? `${row.truth.severity}, ${row.truth.base_score}`
   : Array.isArray(row.truth) ? row.truth.join(", ") : String(row.truth));
 
