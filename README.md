@@ -107,28 +107,8 @@ curl -X POST localhost:8000/ask -H "Content-Type: application/json" \
 
 Settings in `.env`: `GROQ_API_KEY`, `GROQ_MODEL`, `EMBEDDING_MODEL`, `VECTOR_TOP_K` (5), `VECTOR_MIN_SCORE` (0.65).
 
-To run the local API against Aura, put Aura's `neo4j+s://` URI, username and password in the root
-`.env`, then start the backend from `backend/` with `python -m uvicorn main:app --reload`. The backend
-loads the root `.env` automatically. With Docker Compose, the `backend` and `embed-init` services use
-those same settings; if `NEO4J_URI` is empty, they use the local Neo4j service instead. Check
-`http://localhost:8000/health` to see which database has been reached and how many nodes it contains.
-
-Online: the same frontend and backend run on Vercel with Neo4j Aura. Vercel deploys the API, but it
-does not run the graph-loading script. Load the data into Aura once from the repository root, using
-the same Aura instance/database that the deployed backend will use:
-
-```bash
-python -m pip install neo4j certifi
-python neo4j/load_remote.py
-```
-
-`load_remote.py` reads `NEO4J_URI`, `NEO4J_USER` (or `NEO4J_USERNAME`) and `NEO4J_PASSWORD` from
-the root `.env` file or the shell environment. **It clears the target graph before loading**, so
-check the URI/database first. In Vercel, configure `NEO4J_URI`, `NEO4J_USER` and `NEO4J_PASSWORD`
-with credentials for that same Aura database, then redeploy. Check the deployed `/health` endpoint:
-it should report about 40,661 nodes, not zero. The loader prints node and relationship totals when
-it finishes. Vercel is too small for the embedding model, so online questions without an ID use
-keyword search.
+Online: the same frontend and backend run on Vercel with Neo4j Aura. Vercel is too small for the
+embedding model, so online questions without an ID use keyword search.
 
 ---
 
@@ -179,6 +159,17 @@ Also new: search by meaning, the "Verified" check on every answer, streaming cha
 - The 50-question test only uses questions that name an ID; semantic search is not scored yet.
 - Groq's free tier allows about 200,000 tokens a day; long answers can wait on its rate limit.
 - Online (Vercel) questions without an ID use keyword search, not semantic search.
+
+## 9. Roadmap
+
+- [x] Knowledge graph of CVE, CWE, CAPEC and ATT&CK in Neo4j
+- [x] ID lookup with tested Cypher queries
+- [x] Embeddings on every node (all-MiniLM-L6-v2)
+- [x] Hybrid retrieval: vector search + graph expansion
+- [x] Measured accuracy and hallucination; KEV-tested Fix-first score
+- [ ] 150-question benchmark including questions without IDs
+- [ ] EPSS scores and MITRE D3FEND defences in the graph
+- [ ] All CVE years and a weekly NVD update
 
 ---
 
